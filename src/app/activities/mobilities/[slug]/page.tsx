@@ -32,6 +32,60 @@ function getYouTubeEmbedUrl(url: string): string {
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Renders **bold** and [text](url) inside a paragraph. */
+function InlineText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const bold = part.match(/^\*\*([^*]+)\*\*$/);
+        if (bold) return <strong key={i}>{bold[1]}</strong>;
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (link)
+          return (
+            <a
+              key={i}
+              href={link[2]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-tsst-primary-dark underline hover:no-underline"
+            >
+              {link[1]}
+            </a>
+          );
+        return part;
+      })}
+    </>
+  );
+}
+
+/** Paragraphs are separated by a blank line; a block whose lines all start with "- " is a bulleted list. */
+function Description({ text }: { text: string }) {
+  return (
+    <div className="space-y-4">
+      {text.split('\n\n').map((block, i) => {
+        const lines = block.split('\n');
+        if (lines.every((l) => l.startsWith('- '))) {
+          return (
+            <ul key={i} className="list-disc pl-6 space-y-2 body-lg">
+              {lines.map((l, j) => (
+                <li key={j}>
+                  <InlineText text={l.slice(2)} />
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        return (
+          <p key={i} className="body-lg">
+            <InlineText text={block} />
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 export async function generateStaticParams() {
   return getAllMobilitySlugs().map((slug) => ({ slug }));
 }
@@ -265,11 +319,7 @@ export default async function MobilityPage({ params }: Props) {
             <div className="max-w-3xl mx-auto space-y-10">
               <h2 className="heading-sm mb-4">About this mobility</h2>
               <div>
-                {mobility.longDescription.split('\n\n').map((text, i) => (
-                    <p key={`desc-${i}`} className="body-lg mb-4 last:mb-0">
-                      {text}
-                    </p>
-                  ))}
+                <Description text={mobility.longDescription} />
               </div>
               {mobility.sections!.map((block, i) =>
                 block.type === 'text' ? (
@@ -289,11 +339,7 @@ export default async function MobilityPage({ params }: Props) {
             <div className="section-container">
               <div className="max-w-3xl mx-auto">
                 <h2 className="heading-sm mb-4">About this mobility</h2>
-                {mobility.longDescription.split('\n\n').map((text, i) => (
-                  <p key={`desc-${i}`} className="body-lg mb-4 last:mb-0">
-                    {text}
-                  </p>
-                ))}
+                <Description text={mobility.longDescription} />
               </div>
             </div>
           </section>
@@ -435,21 +481,6 @@ export default async function MobilityPage({ params }: Props) {
             </section>
           )}
 
-          {!hasManifestAssets && mobility.images.length === 0 && mobility.videos.length === 0 && (
-            <section className="section gradient-subtle">
-              <div className="section-container">
-                <Card className="card max-w-2xl mx-auto text-center">
-                  <CardContent className="p-8">
-                    <ImageIcon className="w-12 h-12 text-tsst-text-muted mx-auto mb-4" />
-                    <h3 className="heading-sm mb-2">Media coming soon</h3>
-                    <p className="body-sm text-tsst-text-muted">
-                      Photos and videos from this mobility will be added here as they become available.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-            </section>
-          )}
         </>
       )}
 
