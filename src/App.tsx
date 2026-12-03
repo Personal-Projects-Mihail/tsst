@@ -15,7 +15,6 @@ import {
   Calendar,
   Mail,
   Instagram,
-  Facebook,
   Send,
   Shield,
   BarChart3,
@@ -1235,7 +1234,7 @@ export function DisseminationPage() {
               </CardContent>
             </Card>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-6">
               <Card className="card">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-4 mb-4">
@@ -1244,21 +1243,17 @@ export function DisseminationPage() {
                     </div>
                     <h3 className="font-semibold text-tsst-text">Instagram</h3>
                   </div>
-                  <p className="body-sm mb-4">TSST project team will create Instagram account to share posts about project implementation, mental health awareness issues, and dissemination activities.</p>
-                  <p className="body-sm text-tsst-text-muted">Each partner will add followers and reach youth workers and young people.</p>
-                </CardContent>
-              </Card>
-
-              <Card className="card">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center">
-                      <Facebook className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="font-semibold text-tsst-text">Facebook</h3>
-                  </div>
-                  <p className="body-sm mb-4">Facebook page will share the AI digital output, LTTA reels, videos, and photos to disseminate our project to a wider public.</p>
-                  <p className="body-sm text-tsst-text-muted">Content also shared on SALTO Youth and personal social accounts.</p>
+                  <p className="body-sm mb-4">The TSST Instagram account shares posts about project implementation, mental health awareness issues, and dissemination activities.</p>
+                  <p className="body-sm text-tsst-text-muted mb-4">Each partner adds followers and reaches youth workers and young people.</p>
+                  <a
+                    href="https://www.instagram.com/tacklingselfstigma"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-tsst-primary-dark hover:underline"
+                  >
+                    <Instagram className="w-4 h-4" />
+                    @tacklingselfstigma
+                  </a>
                 </CardContent>
               </Card>
             </div>
@@ -1464,11 +1459,8 @@ export function ContactPage() {
                 <CardContent className="p-6">
                   <h3 className="font-semibold text-tsst-text mb-4">Follow Us</h3>
                   <div className="flex gap-3">
-                    <a href="https://instagram.com/tsst_project" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center hover:scale-110 transition-transform">
+                    <a href="https://www.instagram.com/tacklingselfstigma" aria-label="TSST on Instagram" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center hover:scale-110 transition-transform">
                       <Instagram className="w-6 h-6 text-white" />
-                    </a>
-                    <a href="https://facebook.com/tsstproject" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center hover:scale-110 transition-transform">
-                      <Facebook className="w-6 h-6 text-white" />
                     </a>
                   </div>
                 </CardContent>
