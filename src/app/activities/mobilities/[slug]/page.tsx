@@ -245,12 +245,32 @@ export default async function MobilityPage({ params }: Props) {
         </div>
       </section>
 
+      {mobility.coverImage && (
+        <section className="bg-white pt-12 md:pt-16">
+          <div className="section-container">
+            <div className="max-w-5xl mx-auto">
+              <img
+                src={mobility.coverImage}
+                alt={`Group photo: ${mobility.title}`}
+                className="w-full h-auto rounded-2xl shadow-lg"
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
       {useSections ? (
         <section className="section bg-white">
           <div className="section-container">
             <div className="max-w-3xl mx-auto space-y-10">
               <h2 className="heading-sm mb-4">About this mobility</h2>
-              <p className="body-lg">{mobility.longDescription}</p>
+              <div>
+                {mobility.longDescription.split('\n\n').map((text, i) => (
+                    <p key={`desc-${i}`} className="body-lg mb-4 last:mb-0">
+                      {text}
+                    </p>
+                  ))}
+              </div>
               {mobility.sections!.map((block, i) =>
                 block.type === 'text' ? (
                   <p key={i} className="body-lg">
@@ -269,7 +289,11 @@ export default async function MobilityPage({ params }: Props) {
             <div className="section-container">
               <div className="max-w-3xl mx-auto">
                 <h2 className="heading-sm mb-4">About this mobility</h2>
-                <p className="body-lg">{mobility.longDescription}</p>
+                {mobility.longDescription.split('\n\n').map((text, i) => (
+                  <p key={`desc-${i}`} className="body-lg mb-4 last:mb-0">
+                    {text}
+                  </p>
+                ))}
               </div>
             </div>
           </section>

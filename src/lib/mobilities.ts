@@ -21,11 +21,16 @@ export type Mobility = {
   host: string;
   country: string;
   shortDescription: string;
+  /** Paragraphs separated by a blank line (
+
+) */
   longDescription: string;
   /** Optional: list of image paths (legacy / when no manifest) */
   images: string[];
   /** Optional: list of video URLs or paths (legacy) */
   videos: string[];
+  /** Optional group photo shown at the top of the detail page (path under /public) */
+  coverImage?: string;
   /** Timeline dot style */
   variant: 'primary-dark' | 'primary' | 'accent';
   /** Optional: interleaved text + media sections for detail page (only for mobilities with assets) */
@@ -51,7 +56,7 @@ export const MOBILITIES: Mobility[] = [
     slug: 'kickoff-macedonia',
     title: 'Kick-off Meeting in North Macedonia',
     date: '2025-02',
-    dateLabel: 'February 2025',
+    dateLabel: '31 January – 1 February 2025',
     host: 'Xanadu Art',
     country: 'North Macedonia',
     shortDescription: 'In-person kick-off with partner presentations and MBAT introduction',
@@ -60,6 +65,7 @@ export const MOBILITIES: Mobility[] = [
     images: [],
     videos: [],
     variant: 'primary',
+    coverImage: '/images/MACEDONIA2025.jpg',
     sections: [
       { type: 'text', content: 'The kick-off in North Macedonia brought all TSST partners together for the first in-person meeting. Below are photos from the event and key documents.' },
       { type: 'media', imageIndices: [0, 1, 2], pdfIndices: [0] },
@@ -73,7 +79,7 @@ export const MOBILITIES: Mobility[] = [
     slug: 'sevilla-ltta',
     title: 'Sevilla Training Activity (LTTA)',
     date: '2025-08',
-    dateLabel: 'August 2025',
+    dateLabel: '25–29 August 2025',
     host: 'Sonríe a Europa',
     country: 'Spain',
     shortDescription: 'Turkish team activities: BYC Programme, Faces of the Inner World, and paper-based design',
@@ -82,6 +88,7 @@ export const MOBILITIES: Mobility[] = [
     images: [],
     videos: [],
     variant: 'primary',
+    coverImage: '/images/SPAIN2025.jpg',
     sections: [
       { type: 'text', content: 'The Sevilla Training Activity (LTTA) included sessions led by the Turkish team. Below you can find the BYC Programme presentation and supporting PDFs.' },
       { type: 'media', pptIndices: [0], pdfIndices: [0, 1] },
@@ -93,7 +100,7 @@ export const MOBILITIES: Mobility[] = [
     slug: 'kickoff-curacao',
     title: 'Curaçao LTTA',
     date: '2025-11',
-    dateLabel: 'November 2025',
+    dateLabel: '8–12 November 2025',
     host: 'ASEAC',
     country: 'Curaçao',
     shortDescription: '3 days of activities facilitating active participation',
@@ -102,6 +109,7 @@ export const MOBILITIES: Mobility[] = [
     images: [],
     videos: [],
     variant: 'primary',
+    coverImage: '/images/CURACAO2025.jpeg',
   },
   {
     slug: 'virtual-mobility',
@@ -122,6 +130,21 @@ export const MOBILITIES: Mobility[] = [
       { type: 'text', content: 'The EmpowerMe URL resource and additional screenshots from the meeting are available below.' },
       { type: 'media', pdfIndices: [0], imageIndices: [4, 5, 6, 7, 8] },
     ],
+  },
+  {
+    slug: 'final-meeting-poland',
+    title: 'Final Meeting in Poland',
+    date: '2026-10',
+    dateLabel: '2026',
+    host: 'GASZO',
+    country: 'Poland',
+    shortDescription: 'Closing meeting: project summary, results and next steps',
+    longDescription:
+      'After more than two years of working together, the partners met in Poland, hosted by GASZO, to close the international Erasmus+ project “Tackling Self-Stigma Together” (TSST).\n\nTogether with the partner organisations, we addressed self-stigma: shame, self-criticism, low self-esteem and the fear of seeking help in a mental health crisis. We learned to recognise its signs, to talk about mental health without judgement, and to create a more empathetic and safe environment for young people.\n\nDuring the international learning activities we explored and tested methods based on Mindfulness-Based Art Therapy (MBAT) and Acceptance and Commitment Therapy (ACT), among others, working through art, movement, visualisation, contact with nature, storytelling, mindfulness, self-reflection and group activities.\n\nThe project produced concrete results: EmpowerMe, an AI application that lets users describe their situation and receive a supportive response and information to help them understand their own experiences; a set of practical MBAT- and ACT-based methods and exercises for work with young people and youth workers; short films and videos showing the impact of MBAT and ACT on well-being and ways to counteract self-stigma; the project website and social media channels used to share knowledge, partner experiences and results; educational and promotional materials supporting conversations about self-stigma, empathy, self-acceptance and mental health; and an international network of cooperation that continues after the formal end of the project.\n\nThe most important result is not a single tool but a shift in perspective: greater awareness of what may be hidden behind a young person’s words and behaviour, and a willingness to listen without judgement, diagnosis or ready-made solutions. The project ends here. The change continues through us.',
+    images: [],
+    videos: [],
+    variant: 'accent',
+    coverImage: '/images/POLAND2025.jpeg',
   },
 ];
 
