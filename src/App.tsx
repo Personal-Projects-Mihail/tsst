@@ -1228,7 +1228,7 @@ export function DisseminationPage() {
                     BYC, the Turkish partner, maintains two social media experts, a designer, and a site and social media management team for managing partner projects' online distribution.
                   </p>
                   <p className="body-sm">
-                    <strong>Channels:</strong> Websites, 50+ Facebook groups, EPALE, Erasmus+ Project Results, SALTO, and other national websites.
+                    <strong>Channels:</strong> Websites, EPALE, Erasmus+ Project Results, SALTO, and other national websites.
                   </p>
                 </div>
               </CardContent>
