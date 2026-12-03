@@ -22,6 +22,7 @@ import {
   TrendingUp,
   ClipboardCheck,
   Megaphone,
+  Download,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -32,6 +33,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { MOBILITIES } from '@/lib/mobilities';
+import { APP_PLAY_STORE_URL } from '@/lib/app-links';
 
 // Home Page
 export function HomePage() {
@@ -593,7 +595,15 @@ export function ActivitiesPage() {
                 <h3 className="text-xl font-bold text-center mb-4">TSST Digital App</h3>
                 <p className="text-white/70 text-center text-sm mb-4">AI-powered companion for youth worker mental health support</p>
                 <div className="text-center">
-                  <span className="inline-block px-3 py-1 bg-white/20 rounded-full text-xs text-white/80">In Development</span>
+                  <a
+                    href={APP_PLAY_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tsst-primary text-tsst-text font-semibold text-sm hover:opacity-90 transition-opacity"
+                  >
+                    <Download className="w-4 h-4" />
+                    Get it on Google Play
+                  </a>
                 </div>
               </div>
             </div>
@@ -988,6 +998,17 @@ export function ResultsPage() {
                   <p className="body-md mb-4">
                     TSST's third objective is to create an AI application as a digital output. The app includes a mechanism where users describe their mental health issues, and the system responds with AI guidance based on MBTW therapy methods.
                   </p>
+                  <div className="mb-6">
+                    <a
+                      href={APP_PLAY_STORE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tsst-primary text-tsst-text font-semibold text-sm hover:opacity-90 transition-opacity"
+                    >
+                      <Download className="w-4 h-4" />
+                      Get it on Google Play
+                    </a>
+                  </div>
                   <div className="bg-tsst-card rounded-xl p-6">
                     <h4 className="font-semibold text-sm uppercase tracking-wider text-tsst-text-muted mb-4">Assessment Team</h4>
                     <p className="body-sm mb-4">The AI application will be assessed by IT experts from partner organizations:</p>
@@ -1302,7 +1323,16 @@ export function DisseminationPage() {
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
                 <h3 className="font-semibold text-lg mb-2">AI Application</h3>
-                <p className="text-white/70 text-sm">Continued consultation access</p>
+                <p className="text-white/70 text-sm mb-4">Continued consultation access</p>
+                <a
+                  href={APP_PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-tsst-accent hover:underline"
+                >
+                  <Download className="w-4 h-4" />
+                  Get it on Google Play
+                </a>
               </div>
             </div>
           </div>

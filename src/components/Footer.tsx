@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Heart, Mail, MapPin, ExternalLink } from 'lucide-react';
+import { APP_PLAY_STORE_URL } from '@/lib/app-links';
 
 export function Footer() {
   return (
@@ -54,6 +55,17 @@ export function Footer() {
                 <Link href="/contact" className="text-white/70 hover:text-white transition-colors text-sm">
                   Contact Us
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={APP_PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors text-sm"
+                >
+                  EmpowerMe App (Google Play)
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </li>
             </ul>
           </div>
