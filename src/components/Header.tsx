@@ -14,6 +14,7 @@ const navigation = [
   { name: 'Activities', href: '/activities' },
   { name: 'Partners', href: '/partners' },
   { name: 'Results', href: '/results' },
+  { name: 'EmpowerMe', href: '/empowerme' },
   { name: 'Dissemination', href: '/dissemination' },
   { name: 'Contact', href: '/contact' },
 ];

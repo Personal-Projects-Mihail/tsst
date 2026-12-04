@@ -591,7 +591,7 @@ export function ActivitiesPage() {
                 <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-tsst-primary to-tsst-accent flex items-center justify-center">
                   <Sparkles className="w-10 h-10 text-tsst-text" />
                 </div>
-                <h3 className="text-xl font-bold text-center mb-4">TSST Digital App</h3>
+                <h3 className="text-xl font-bold text-center mb-4">EmpowerMe</h3>
                 <p className="text-white/70 text-center text-sm mb-4">AI-powered companion for youth worker mental health support</p>
                 <div className="text-center">
                   <a
@@ -603,6 +603,11 @@ export function ActivitiesPage() {
                     <Download className="w-4 h-4" />
                     Get it on Google Play
                   </a>
+                  <div className="mt-4">
+                    <Link href="/empowerme" className="text-sm font-semibold text-tsst-accent hover:underline">
+                      Learn more about EmpowerMe →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
